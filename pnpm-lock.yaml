@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@cantilevr/canja-api-admin-client':
-        specifier: 0.0.1
-        version: 0.0.1(zod@4.6.7)
+        specifier: 0.0.3
+        version: 0.0.3(zod@4.6.7)
       '@inquirer/prompts':
         specifier: 8.8.1
         version: 8.8.1(@types/node@26.6.12)
@@ -328,8 +328,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cantilevr/canja-api-admin-client@0.0.1':
-    resolution: {integrity: sha512-fXQbG7oNQV39pxagQ8vGysK1OKv3t8WEEITofX478yK7jFhIgJXg51jjfHLGdU1ZdQaj8yjhyut9+qI3Azz8Ng==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-admin-client/0.0.1/3e14687b259117842f2b7d4c8d803933d30eca9c}
+  '@cantilevr/canja-api-admin-client@0.0.3':
+    resolution: {integrity: sha512-DVeTRWl/fPt3tS9wAvOt8vuxO5+5+Ou4upxhISG2JowECKX5bPu7xX7pRhH0kYozGWJonPeawXJe4w18GXuENA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-admin-client/0.0.3/c33f5d63d36522eaf0a1c61b1e1aabfd57a6e39f}
     peerDependencies:
       zod: ^4.6.7
 
@@ -2447,7 +2447,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cantilevr/canja-api-admin-client@0.0.1(zod@4.6.7)':
+  '@cantilevr/canja-api-admin-client@0.0.3(zod@4.6.7)':
     dependencies:
       uuid: 14.0.3
       zod: 4.6.7

@@ -29,4 +29,4 @@ jobs:
           pnpm exec oclif manifest
           npm pack --pack-destination "$RUNNER_TEMP"
           npm install --global "$RUNNER_TEMP"/cantilevr-canja-cli-*.tgz
-          lume --help
+          canja --help

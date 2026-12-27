@@ -52,14 +52,14 @@ function answerTheQuestions() {
   vi.mocked(checkbox).mockResolvedValueOnce([]);
 }
 
-describe("lume invite", () => {
+describe("canja invite", () => {
   beforeAll(() => {
     api.listen({ onUnhandledFrame: "error" });
   });
 
   beforeEach(() => {
-    vi.stubEnv("LUME_API_KEY", "admin-key");
-    vi.stubEnv("LUME_API_URL", apiUrl);
+    vi.stubEnv("CANJA_API_KEY", "admin-key");
+    vi.stubEnv("CANJA_API_URL", apiUrl);
     received.length = 0;
     atTerminal(false);
   });
@@ -87,7 +87,7 @@ describe("lume invite", () => {
       expect(stdout).toBe(
         "Invited ana@casa.pt. Account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b (new). Products on: cellar, menu. The sign-in link was emailed.\n",
       );
-      expect(received[0]?.headers.get("Lume-Api-Key")).toBe("admin-key");
+      expect(received[0]?.headers.get("Canja-Api-Key")).toBe("admin-key");
       expect(received[0]?.headers.get("X-Api-Key")).toBeNull();
       expect(received[0]?.body).toEqual({
         person: { email: "ana@casa.pt", name: "Ana Ferreira" },
@@ -352,7 +352,7 @@ describe("lume invite", () => {
 
       // then
       expect(withoutAddress(stderr)).toBe(
-        "--owner-name: required, since this person is new to lume\n--products: x isn't a product\nTrace: 4bf92f3577b34da6a3ce929d0e0e4736\n",
+        "--owner-name: required, since this person is new to Canja\n--products: x isn't a product\nTrace: 4bf92f3577b34da6a3ce929d0e0e4736\n",
       );
       expect(error?.oclif?.exit).toBe(1);
     });
@@ -541,7 +541,7 @@ describe("lume invite", () => {
       ];
       expect(asked.map(([question]) => question.message)).toEqual([
         "Email",
-        "Owner's name (blank if they're already in lume)",
+        "Owner's name (blank if they're already in Canja)",
         "Account name (blank if this email already owns an account)",
         "Language",
         "Products",

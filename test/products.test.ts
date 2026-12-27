@@ -78,7 +78,7 @@ describe.each([
       nothingLeftSentence: "Casa Ferreira has no product on.",
     },
   },
-])("lume products $name", ({ name, command, method, isOn, examples, asking }) => {
+])("canja products $name", ({ name, command, method, isOn, examples, asking }) => {
   function run(argv: string[]) {
     return captureOutput(() => command.run(argv, root));
   }
@@ -88,8 +88,8 @@ describe.each([
   });
 
   beforeEach(() => {
-    vi.stubEnv("LUME_API_KEY", "admin-key");
-    vi.stubEnv("LUME_API_URL", apiUrl);
+    vi.stubEnv("CANJA_API_KEY", "admin-key");
+    vi.stubEnv("CANJA_API_URL", apiUrl);
     received.length = 0;
     atTerminal(false);
   });
@@ -118,7 +118,7 @@ describe.each([
         [method.toUpperCase(), `${products}/cellar`, null],
         [method.toUpperCase(), `${products}/menu`, null],
       ]);
-      expect(received.map((it) => it.headers.get("Lume-Api-Key"))).toEqual([
+      expect(received.map((it) => it.headers.get("Canja-Api-Key"))).toEqual([
         "admin-key",
         "admin-key",
       ]);
@@ -182,7 +182,7 @@ describe.each([
 
       // then
       expect(withoutAddress(stderr)).toBe(
-        `No account has that id. Check it with \`lume accounts list\`.\n${trace}`,
+        `No account has that id. Check it with \`canja accounts list\`.\n${trace}`,
       );
       expect(error?.oclif?.exit).toBe(1);
     });
@@ -517,7 +517,7 @@ describe.each([
       expect(search).not.toHaveBeenCalled();
       expect(received.map((it) => it.method)).toEqual(["GET"]);
       expect(stdout).toBe("");
-      expect(withoutAddress(stderr)).toBe("No account yet. Invite one with `lume invite`.\n");
+      expect(withoutAddress(stderr)).toBe("No account yet. Invite one with `canja invite`.\n");
     });
 
     it("shows an account with no owners by its name alone", async () => {

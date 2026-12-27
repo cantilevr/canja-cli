@@ -1,4 +1,4 @@
-# lume products on and off
+# canja products on and off
 
 Turns products on or off for an account. Turning on a product that's already on, or off one that's
 already off, changes nothing and still succeeds. Turning a product on brings back the data it had
@@ -6,8 +6,8 @@ when it was last turned off.
 
 | Command | Calls, once per product | In `canja-api` |
 |---|---|---|
-| `lume products on` | `PUT /admin/accounts/{accountId}/products/{product}`, through `turnProductOn` | `turn-product-on.md` |
-| `lume products off` | `DELETE /admin/accounts/{accountId}/products/{product}`, through `turnProductOff` | `turn-product-off.md` |
+| `canja products on` | `PUT /admin/accounts/{accountId}/products/{product}`, through `turnProductOn` | `turn-product-on.md` |
+| `canja products off` | `DELETE /admin/accounts/{accountId}/products/{product}`, through `turnProductOff` | `turn-product-off.md` |
 
 ## Flags
 
@@ -30,14 +30,14 @@ Run with none of its flags, at a terminal and without `--json`, it asks for both
 | `--products` | "Products": a multi-select of only the products that would change, with none selected, that stops at its ends and needs one. `on` offers the products the client knows (`AccountProduct`) that the account doesn't have; `off`, those it has |
 
 Then it turns them on or off, and prints, as with flags. It sends nothing, says so on stderr and exits
-0 when there's no account (`No account yet. Invite one with \`lume invite\`.`) or nothing to offer:
+0 when there's no account (`No account yet. Invite one with \`canja invite\`.`) or nothing to offer:
 `<name> has every product on.` for `on`, `<name> has no product on.` for `off`. Only products this
 canja-cli knows are offered, so `off` says the same for an account whose products are all newer than it.
 
 ## What it prints
 
 ```
-$ lume products on --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products cellar,menu
+$ canja products on --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products cellar,menu
 cellar on for 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b
 menu on for 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b
 ```
@@ -63,16 +63,16 @@ From the API (exit 1):
 
 | Code | Flag | Sentence |
 |---|---|---|
-| `account.account.not_found` | `--account` | No account has that id. Check it with `lume accounts list`. |
+| `account.account.not_found` | `--account` | No account has that id. Check it with `canja accounts list`. |
 | `account.product.invalid` | `--products` | `<product>` isn't a product |
 
 ## Examples
 
 ```
-lume products on
-lume products on --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products cellar,menu
-lume products off
-lume products off --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products menu
+canja products on
+canja products on --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products cellar,menu
+canja products off
+canja products off --account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b --products menu
 ```
 
 The first and third ask for the account and the products.

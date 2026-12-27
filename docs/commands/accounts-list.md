@@ -1,4 +1,4 @@
-# lume accounts list
+# canja accounts list
 
 Lists every account, sorted by name, with its owners' emails, its products and when it was opened.
 
@@ -18,7 +18,7 @@ Lists every account, sorted by name, with its owners' emails, its products and w
 ## What it prints
 
 ```
-$ lume accounts list
+$ canja accounts list
 ID                                    NAME           OWNERS       PRODUCTS      OPENED
 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b  Casa Ferreira  ana@casa.pt  cellar, menu  2026-12-02
 More: --after eyJuYW1lIjoiQ2FzYSBGZXJyZWlyYSJ9
@@ -50,7 +50,7 @@ From the API (exit 1):
 ## Examples
 
 ```
-lume accounts list
-lume accounts list --all --json
-lume accounts list --after eyJuYW1lIjoiQ2FzYSBGZXJyZWlyYSJ9
+canja accounts list
+canja accounts list --all --json
+canja accounts list --after eyJuYW1lIjoiQ2FzYSBGZXJyZWlyYSJ9
 ```

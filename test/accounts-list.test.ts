@@ -41,14 +41,14 @@ function withoutAddress(stderr: string): string {
   return stderr.replace(`Using ${apiUrl}\n`, "");
 }
 
-describe("lume accounts list", () => {
+describe("canja accounts list", () => {
   beforeAll(() => {
     api.listen({ onUnhandledFrame: "error" });
   });
 
   beforeEach(() => {
-    vi.stubEnv("LUME_API_KEY", "admin-key");
-    vi.stubEnv("LUME_API_URL", apiUrl);
+    vi.stubEnv("CANJA_API_KEY", "admin-key");
+    vi.stubEnv("CANJA_API_URL", apiUrl);
     received.length = 0;
   });
 
@@ -72,7 +72,7 @@ describe("lume accounts list", () => {
       // then
       expect(error).toBeUndefined();
       expect(received.map((it) => [it.method, it.path, it.query])).toEqual([["GET", accounts, {}]]);
-      expect(received[0]?.headers.get("Lume-Api-Key")).toBe("admin-key");
+      expect(received[0]?.headers.get("Canja-Api-Key")).toBe("admin-key");
       expect(received[0]?.headers.get("X-Api-Key")).toBeNull();
       expect(stdout).toBe(
         [
@@ -298,7 +298,7 @@ describe("lume accounts list", () => {
       ]);
       expect(stdout).toBe("");
       expect(withoutAddress(stderr)).toBe(
-        `The admin key can't do that. Check LUME_API_KEY.\n${trace}`,
+        `The admin key can't do that. Check CANJA_API_KEY.\n${trace}`,
       );
       expect(error?.oclif?.exit).toBe(1);
     });

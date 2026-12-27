@@ -23,14 +23,14 @@ What a command prints when it works, when it doesn't, and the exit code that say
   API newer than the tool can answer a code the map lacks; that one is printed as "The API refused it
   with `<code>`, which this canja-cli doesn't know. Upgrade it: `npm i -g @cantilevr/canja-cli`."; a
   field's, as `<flag>: the API refused it with ...`.
-- An error from the API ends with `Trace: <Lume-Trace-Id>`, to find it in Grafana.
+- An error from the API ends with `Trace: <Canja-Trace-Id>`, to find it in Grafana.
 - With `--json`, the API's refusal goes to stderr as the client gives it: `{"status", "code",
   "params", "errors"}`. A failure the tool finds itself goes there as `{"code", "title"}`, with a
   code starting `cli.`.
 
 ```
-$ lume products on --account 0193... --products cellar
-No account has that id. Check it with `lume accounts list`.
+$ canja products on --account 0193... --products cellar
+No account has that id. Check it with `canja accounts list`.
 Trace: 4bf92f3577b34da6a3ce929d0e0e4736
 ```
 
@@ -48,22 +48,22 @@ Trace: 4bf92f3577b34da6a3ce929d0e0e4736
 
 | Code | Exit | Sentence |
 |---|---|---|
-| `cli.api_key.missing` | 2 | Set LUME_API_KEY to the admin key. |
+| `cli.api_key.missing` | 2 | Set CANJA_API_KEY to the admin key. |
 | `cli.flag.invalid` | 2 | `<flag>: <what's wrong>`, one line per problem, found before anything was sent. Under `--json`, a flag oclif refuses (unknown, or given with one it excludes) also goes out with this code and oclif's message as its title; without `--json`, oclif prints it |
 | `client.api.unreachable` | 3 | Couldn't reach the API at `<address>`. Check your connection and try again. |
 | `client.api.unexpected` | 3 | The API gave an answer this tool can't read. Try again; if it keeps happening, report it. |
 | `server.error` | 3 | The API failed. Look the trace up in Grafana. |
 | `server.unavailable` | 3 | The API is starting or stopping. Try again in a minute. |
-| `auth.required` | 1 | The API refused the key. Check LUME_API_KEY. |
+| `auth.required` | 1 | The API refused the key. Check CANJA_API_KEY. |
 | `request.invalid` | 1 | Each field's sentence, one per line |
 | `request.malformed`, `request.field.malformed`, `request.field.unknown`, `request.idempotency_key.missing`, `request.idempotency_key.invalid`, `command.occurred_at.invalid`, `command.id_reused` | 1 | The tool sent a request the API couldn't accept. Run it again; if it keeps happening, report it with the trace. |
 | `request.route_unknown`, `request.method_not_allowed`, `request.unsupported_type` | 1 | This canja-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/canja-cli`. |
 | `request.too_many` | 1 | Too many requests. Wait a minute, then run it again. |
-| `access.denied` | 1 | The admin key can't do that. Check LUME_API_KEY. |
-| `product.off` | 1 | That account doesn't have the product on. Turn it on with `lume products on`. |
+| `access.denied` | 1 | The admin key can't do that. Check CANJA_API_KEY. |
+| `product.off` | 1 | That account doesn't have the product on. Turn it on with `canja products on`. |
 | `conflict.stale` | 1 | It changed while this ran. Run it again. |
 | `command.in_progress` | 1 | The same command is still running. Wait a minute, then run it again. |
-| `command.already_done` | 1 | It was done, but its answer was lost. Check with `lume accounts list`. |
+| `command.already_done` | 1 | It was done, but its answer was lost. Check with `canja accounts list`. |
 
 A field's code is `<flag>: <what's wrong>`, the same for every command: `email.required` is
 `--email: required`, `email.too_long` is `--email: over 254 characters`, `email.invalid` is `--email: not

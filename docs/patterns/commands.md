@@ -4,15 +4,15 @@ How a command is named, what it takes, and how its code is laid out.
 
 ## Names and flags
 
-- The tool is `lume`. A command is the thing it acts on, then the action: `lume products on`,
-  `lume accounts list`. `lume invite` stands alone, as the one command that creates an account and a
+- The tool is `canja`. A command is the thing it acts on, then the action: `canja products on`,
+  `canja accounts list`. `canja invite` stands alone, as the one command that creates an account and a
   person.
 - Every input is a flag; there are no positional arguments.
 - A command run with none of its flags, at a terminal and without `--json`, asks for each one, as its
   doc says. Otherwise it never asks, and a missing flag is refused as usual.
 - A flag says what it names: `--owner-name` and `--account-name`, never a bare `--name`.
 - A list is one flag with commas, the same everywhere: `--products cellar,menu`.
-- An account is named by its id, `--account <uuid>`. `lume invite` and `lume accounts list` print it.
+- An account is named by its id, `--account <uuid>`. `canja invite` and `canja accounts list` print it.
 - A default is the API's default: `--language` is `pt` when left out.
 - Every command takes `--json` and `--help`, and its help has at least one example.
 
@@ -25,21 +25,21 @@ src/
     products/on.ts
     products/off.ts
     accounts/list.ts
-  lume-command.ts           LumeCommand, the base every command extends
+  canja-command.ts          CanjaCommand, the base every command extends
   invite/
     request.ts              the invite's request, from its flags or its answers; the flags checked against the client's schema, before anything is sent
-    questions.ts            what `lume invite` asks
+    questions.ts            what `canja invite` asks
   products/
     flags.ts                `--account` and `--products`, shared by `on` and `off`
     request.ts              the flags checked against the client's schema, before anything is sent
-    questions.ts            what `on` and `off` ask; the products' multi-select, which `lume invite` asks too
+    questions.ts            what `on` and `off` ask; the products' multi-select, which `canja invite` asks too
   accounts/
     flags.ts                `--limit`, `--after` and `--all`
     request.ts              `--limit` checked against the client's schema, before anything is sent
     page.ts                 a page's items and next, and every page under `--all`
     table.ts                an account as a row of the table
   api/
-    config.ts               LUME_API_KEY, LUME_API_URL, the production address
+    config.ts               CANJA_API_KEY, CANJA_API_URL, the production address
     client.ts               the admin client, made from the config
   output/
     table.ts                the tables
@@ -55,7 +55,7 @@ classDiagram
     +catch(error)
     +run()
   }
-  class LumeCommand {
+  class CanjaCommand {
     <<abstract>>
     +enableJsonFlag$ true
     #AdminClient api
@@ -69,17 +69,17 @@ classDiagram
     +flags$
     +run() List~ProductResult~
   }
-  Command <|-- LumeCommand
-  LumeCommand <|-- ProductsOn
-  LumeCommand ..> AdminClient
-  LumeCommand ..> Failure
+  Command <|-- CanjaCommand
+  CanjaCommand <|-- ProductsOn
+  CanjaCommand ..> AdminClient
+  CanjaCommand ..> Failure
 ```
 
-- `LumeCommand.init` reads the configuration and says which address it's calling when it isn't
+- `CanjaCommand.init` reads the configuration and says which address it's calling when it isn't
   production. `this.api` is the client, made from it on first use.
-- `LumeCommand.isAsking()` says whether a command asks: none of its flags, stdin and stderr both a
+- `CanjaCommand.isAsking()` says whether a command asks: none of its flags, stdin and stderr both a
   terminal, and no `--json`. The questions are written to stderr, so stdout stays only the result.
-- `LumeCommand.catch` turns a `Failure` or the client's `LumeApiError` into its sentence or problem
+- `CanjaCommand.catch` turns a `Failure` or the client's `CanjaApiError` into its sentence or problem
   JSON on stderr, the trace line, and its exit code (see `output.md`); Ctrl-C while asking exits 130.
   Anything else is oclif's to print.
 - `--json` is oclif's own flag. `run` returns the command's result, which oclif prints under `--json`;
@@ -89,7 +89,7 @@ classDiagram
   `this.logToStderr` for what isn't the result.
 
 ```ts
-export default class ProductsOn extends LumeCommand {
+export default class ProductsOn extends CanjaCommand {
   static description = "Turn products on for an account";
   static examples = [
     "<%= config.bin %> products on",

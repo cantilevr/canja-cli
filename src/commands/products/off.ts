@@ -1,10 +1,10 @@
 import { schemas } from "@cantilevr/canja-api-admin-client";
-import { LumeCommand } from "#/lume-command.js";
+import { CanjaCommand } from "#/canja-command.js";
 import { productsFlags } from "#/products/flags.js";
 import { type Asked, askForProducts } from "#/products/questions.js";
 import { type ProductResult, productsFrom } from "#/products/request.js";
 
-export default class ProductsOff extends LumeCommand {
+export default class ProductsOff extends CanjaCommand {
   static description = "Turn products off for an account";
 
   static examples = [

@@ -10,7 +10,7 @@ export async function askForInvite(): Promise<InviteAnswers> {
   const email = await input({ message: "Email", validate: emailProblem }, onStderr);
   const ownerName = await input(
     {
-      message: "Owner's name (blank if they're already in lume)",
+      message: "Owner's name (blank if they're already in Canja)",
       validate: nameProblem(
         schemas.inviteOwnerBodyPersonNameOneMax,
         "identity.person.name.too_long",

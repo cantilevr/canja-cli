@@ -1,11 +1,11 @@
-import { LumeApiError } from "@cantilevr/canja-api-admin-client";
+import { CanjaApiError } from "@cantilevr/canja-api-admin-client";
 import { Command, Errors, ux } from "@oclif/core";
 import { type AdminClient, adminClient } from "#/api/client.js";
 import { type ApiConfig, readApiConfig } from "#/api/config.js";
 import { failureOf } from "#/output/errors.js";
 import { Failure } from "#/output/failure.js";
 
-export abstract class LumeCommand extends Command {
+export abstract class CanjaCommand extends Command {
   static enableJsonFlag = true;
 
   private client: AdminClient | undefined;
@@ -49,7 +49,7 @@ export abstract class LumeCommand extends Command {
     if (error instanceof Failure) {
       return error;
     }
-    if (error instanceof LumeApiError) {
+    if (error instanceof CanjaApiError) {
       return failureOf(error, this.apiConfig.url);
     }
     if (this.jsonEnabled() && isFlagError(error)) {

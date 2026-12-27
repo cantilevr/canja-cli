@@ -3,12 +3,12 @@ import type { ClassExpression, Expression, MaybeNamedClassDeclaration, Program }
 
 type CommandClass = MaybeNamedClassDeclaration | ClassExpression;
 
-const extendsLumeCommand: Rule.RuleModule = {
+const extendsCanjaCommand: Rule.RuleModule = {
   meta: {
     type: "problem",
     messages: {
-      notLumeCommand:
-        "A command's default export is a class that extends LumeCommand, imported from #/lume-command.js.",
+      notCanjaCommand:
+        "A command's default export is a class that extends CanjaCommand, imported from #/canja-command.js.",
     },
     schema: [],
   },
@@ -16,8 +16,8 @@ const extendsLumeCommand: Rule.RuleModule = {
     return {
       Program(program) {
         const command = defaultExportedClass(program);
-        if (!command || !extendsImportedLumeCommand(command, program)) {
-          context.report({ node: command ?? program, messageId: "notLumeCommand" });
+        if (!command || !extendsImportedCanjaCommand(command, program)) {
+          context.report({ node: command ?? program, messageId: "notCanjaCommand" });
         }
       },
     };
@@ -77,7 +77,7 @@ function classNamed(program: Program, name: string): CommandClass | undefined {
   return undefined;
 }
 
-function extendsImportedLumeCommand(command: CommandClass, program: Program): boolean {
+function extendsImportedCanjaCommand(command: CommandClass, program: Program): boolean {
   if (command.superClass?.type !== "Identifier") {
     return false;
   }
@@ -85,12 +85,12 @@ function extendsImportedLumeCommand(command: CommandClass, program: Program): bo
   return program.body.some(
     (statement) =>
       statement.type === "ImportDeclaration" &&
-      statement.source.value === "#/lume-command.js" &&
+      statement.source.value === "#/canja-command.js" &&
       statement.specifiers.some(
         (specifier) =>
           specifier.type === "ImportSpecifier" &&
           specifier.imported.type === "Identifier" &&
-          specifier.imported.name === "LumeCommand" &&
+          specifier.imported.name === "CanjaCommand" &&
           specifier.local.name === superClassName,
       ),
   );
@@ -121,9 +121,9 @@ function isNonEmptyArray(value: Expression | undefined): boolean {
   return value?.type === "ArrayExpression" && value.elements.length > 0;
 }
 
-export const lumePlugin: ESLint.Plugin = {
+export const canjaPlugin: ESLint.Plugin = {
   rules: {
-    "extends-lume-command": extendsLumeCommand,
+    "extends-canja-command": extendsCanjaCommand,
     "command-has-help": commandHasHelp,
   },
 };

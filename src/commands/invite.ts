@@ -1,10 +1,10 @@
 import type { InvitedResponse } from "@cantilevr/canja-api-admin-client";
 import { Flags } from "@oclif/core";
+import { CanjaCommand } from "#/canja-command.js";
 import { askForInvite } from "#/invite/questions.js";
 import { inviteFrom, requestOf } from "#/invite/request.js";
-import { LumeCommand } from "#/lume-command.js";
 
-export default class Invite extends LumeCommand {
+export default class Invite extends CanjaCommand {
   static description =
     "Invite a customer's owner, creating their account if it's new, and email them a sign-in link";
 
@@ -18,7 +18,7 @@ export default class Invite extends LumeCommand {
   static flags = {
     email: Flags.string({ description: "The owner's email" }),
     "owner-name": Flags.string({
-      description: "The owner's name; needed when they're new to lume",
+      description: "The owner's name; needed when they're new to Canja",
     }),
     language: Flags.string({ description: "The owner's language, pt or en; pt when left out" }),
     "account-name": Flags.string({
