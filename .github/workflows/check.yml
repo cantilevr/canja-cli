@@ -28,5 +28,5 @@ jobs:
         run: |
           pnpm exec oclif manifest
           npm pack --pack-destination "$RUNNER_TEMP"
-          npm install --global "$RUNNER_TEMP"/cantilevr-lume-cli-*.tgz
+          npm install --global "$RUNNER_TEMP"/cantilevr-canja-cli-*.tgz
           lume --help

@@ -1,4 +1,4 @@
-import { schemas } from "@cantilevr/lume-api-admin-client";
+import { schemas } from "@cantilevr/canja-api-admin-client";
 import { LumeCommand } from "#/lume-command.js";
 import { productsFlags } from "#/products/flags.js";
 import { type Asked, askForProducts } from "#/products/questions.js";

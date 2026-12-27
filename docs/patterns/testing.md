@@ -17,7 +17,7 @@ request merges.
 - Lint rules aren't tested: they're the linter's.
 - Retries and keys aren't tested here: they're the client's, tested in `canja-api`.
 - Nothing runs against a real API in CI. The client's generated types catch a change of shape, and
-  oasdiff in `canja-api` catches a change that would break a caller. Running against a local API, with
+  review in `canja-api` keeps the contract to additions. Running against a local API, with
   `LUME_API_URL`, is for development.
 - Tests sit in `describe` blocks, named after what they test, and use `it`, never `test`.
 - `describe` and `it` read as a sentence, and the body has `// given`, `// when` and `// then`.

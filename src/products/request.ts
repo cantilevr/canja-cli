@@ -1,4 +1,4 @@
-import { type AccountProduct, schemas } from "@cantilevr/lume-api-admin-client";
+import { type AccountProduct, schemas } from "@cantilevr/canja-api-admin-client";
 import { fieldSentence } from "#/output/errors.js";
 import { Failure } from "#/output/failure.js";
 

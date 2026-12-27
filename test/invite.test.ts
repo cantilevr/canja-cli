@@ -5,8 +5,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import Invite from "#/commands/invite.js";
 import { answer, api, apiUrl, invited, received, refuse } from "./api.js";
 
-vi.mock("@cantilevr/lume-api-admin-client", async (original) => {
-  const client = await original<typeof import("@cantilevr/lume-api-admin-client")>();
+vi.mock("@cantilevr/canja-api-admin-client", async (original) => {
+  const client = await original<typeof import("@cantilevr/canja-api-admin-client")>();
   return {
     ...client,
     configure: (settings: Parameters<typeof client.configure>[0]) =>
@@ -392,7 +392,7 @@ describe("lume invite", () => {
 
       // then
       expect(withoutAddress(stderr)).toContain(
-        "--email: the API refused it with `email.blocked`, which this lume-cli doesn't know. Upgrade it: `npm i -g @cantilevr/lume-cli`.\n",
+        "--email: the API refused it with `email.blocked`, which this canja-cli doesn't know. Upgrade it: `npm i -g @cantilevr/canja-cli`.\n",
       );
     });
 

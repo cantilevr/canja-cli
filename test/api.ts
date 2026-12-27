@@ -2,7 +2,7 @@ import type {
   AdminAccountResponse,
   AdminAccountResponsePage,
   InvitedResponse,
-} from "@cantilevr/lume-api-admin-client";
+} from "@cantilevr/canja-api-admin-client";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 

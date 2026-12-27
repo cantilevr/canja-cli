@@ -1,4 +1,4 @@
-import { AccountProduct, codeOf, Language, schemas } from "@cantilevr/lume-api-admin-client";
+import { AccountProduct, codeOf, Language, schemas } from "@cantilevr/canja-api-admin-client";
 import { input, select } from "@inquirer/prompts";
 import { type InviteAnswers } from "#/invite/request.js";
 import { fieldSentence } from "#/output/errors.js";

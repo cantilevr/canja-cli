@@ -1,11 +1,11 @@
 {
-  "name": "@cantilevr/lume-cli",
+  "name": "@cantilevr/canja-cli",
   "version": "0.0.0",
   "description": "lume's internal command-line tool",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cantilevr/lume-cli.git"
+    "url": "git+https://github.com/cantilevr/canja-cli.git"
   },
   "bin": {
     "lume": "./bin/run.js"
@@ -53,7 +53,7 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@cantilevr/lume-api-admin-client": "2.0.3",
+    "@cantilevr/canja-api-admin-client": "0.0.1",
     "@inquirer/prompts": "8.8.1",
     "@oclif/core": "5.1.12",
     "zod": "4.6.7"

@@ -1,4 +1,4 @@
-import { AccountProduct, type AdminAccountResponse } from "@cantilevr/lume-api-admin-client";
+import { AccountProduct, type AdminAccountResponse } from "@cantilevr/canja-api-admin-client";
 import { checkbox, search } from "@inquirer/prompts";
 import { everyAccount } from "#/accounts/page.js";
 import type { AdminClient } from "#/api/client.js";

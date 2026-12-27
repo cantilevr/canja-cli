@@ -1,4 +1,4 @@
-import { AccountProduct } from "@cantilevr/lume-api-admin-client";
+import { AccountProduct } from "@cantilevr/canja-api-admin-client";
 import { checkbox, search } from "@inquirer/prompts";
 import { captureOutput } from "@oclif/test";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,8 +16,8 @@ import {
   refuse,
 } from "./api.js";
 
-vi.mock("@cantilevr/lume-api-admin-client", async (original) => {
-  const client = await original<typeof import("@cantilevr/lume-api-admin-client")>();
+vi.mock("@cantilevr/canja-api-admin-client", async (original) => {
+  const client = await original<typeof import("@cantilevr/canja-api-admin-client")>();
   return {
     ...client,
     configure: (settings: Parameters<typeof client.configure>[0]) =>

@@ -1,4 +1,4 @@
-import type { AdminAccountResponse } from "@cantilevr/lume-api-admin-client";
+import type { AdminAccountResponse } from "@cantilevr/canja-api-admin-client";
 import { table } from "#/output/table.js";
 
 const header = ["ID", "NAME", "OWNERS", "PRODUCTS", "OPENED"];
