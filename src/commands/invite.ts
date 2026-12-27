@@ -1,4 +1,4 @@
-import type { InvitedResponse } from "@cantilevr/lume-api-admin-client";
+import type { InvitedResponse } from "@cantilevr/canja-api-admin-client";
 import { Flags } from "@oclif/core";
 import { askForInvite } from "#/invite/questions.js";
 import { inviteFrom, requestOf } from "#/invite/request.js";

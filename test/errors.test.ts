@@ -1,4 +1,4 @@
-import { clientCodes, LumeApiError, refusalCodes } from "@cantilevr/lume-api-admin-client";
+import { clientCodes, LumeApiError, refusalCodes } from "@cantilevr/canja-api-admin-client";
 import { describe, expect, it } from "vitest";
 import { failureOf, sentenceCodes } from "#/output/errors.js";
 
@@ -23,7 +23,7 @@ function fieldRefusal(field: string, code: string, params: Record<string, unknow
 const couldNotAccept =
   "The tool sent a request the API couldn't accept. Run it again; if it keeps happening, report it with the trace.";
 const doesNotMatch =
-  "This lume-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/lume-cli`.";
+  "This canja-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/canja-cli`.";
 
 describe("the sentences", () => {
   it("cover every code the admin client lists, and the client's own", () => {
@@ -47,6 +47,7 @@ describe("the sentences", () => {
       "The API gave an answer this tool can't read. Try again; if it keeps happening, report it.",
       3,
     ],
+    [429, "request.too_many", "Too many requests. Wait a minute, then run it again.", 1],
     [500, "server.error", "The API failed. Look the trace up in Grafana.", 3],
     [503, "server.unavailable", "The API is starting or stopping. Try again in a minute.", 3],
     [401, "auth.required", "The API refused the key. Check LUME_API_KEY.", 1],
@@ -95,7 +96,7 @@ describe("the sentences", () => {
     [
       422,
       "billing.overdue",
-      "The API refused it with `billing.overdue`, which this lume-cli doesn't know. Upgrade it: `npm i -g @cantilevr/lume-cli`.",
+      "The API refused it with `billing.overdue`, which this canja-cli doesn't know. Upgrade it: `npm i -g @cantilevr/canja-cli`.",
       1,
     ],
   ])("answers %s %s as output.md says", (status, code, sentence, exitCode) => {
@@ -142,7 +143,7 @@ describe("the sentences", () => {
       "account.whatsapp",
       "account.whatsapp.invalid",
       {},
-      "account.whatsapp: the API refused it with `account.whatsapp.invalid`, which this lume-cli doesn't know. Upgrade it: `npm i -g @cantilevr/lume-cli`.",
+      "account.whatsapp: the API refused it with `account.whatsapp.invalid`, which this canja-cli doesn't know. Upgrade it: `npm i -g @cantilevr/canja-cli`.",
     ],
     ["limit", "paging.limit.invalid", { min: 1, max: 200 }, "--limit: from 1 to 200"],
     [

@@ -13,7 +13,7 @@ tests) runs before every commit and commitlint checks its message, and `pnpm ins
 The `@cantilevr` packages come from GitHub Packages: `.npmrc` names the registry, and a token with
 `read:packages` goes in your own `~/.npmrc` as `//npm.pkg.github.com/:_authToken=<token>`.
 
-Installing the tool (`npm i -g @cantilevr/lume-cli`) needs a token with `read:packages` in your
+Installing the tool (`npm i -g @cantilevr/canja-cli`) needs a token with `read:packages` in your
 `.npmrc`:
 
 ```

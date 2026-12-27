@@ -2,7 +2,7 @@ import {
   type AdminAccountResponse,
   type AdminAccountResponsePage,
   schemas,
-} from "@cantilevr/lume-api-admin-client";
+} from "@cantilevr/canja-api-admin-client";
 import type { AdminClient } from "#/api/client.js";
 
 export type AccountsPage = {

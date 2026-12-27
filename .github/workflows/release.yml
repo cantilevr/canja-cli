@@ -5,58 +5,37 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: The integration branch to rebuild
+        description: The integration branch to rebuild, never main
         required: true
         type: string
-      major:
-        description: Confirm a major version, when the rebuild computes one
-        required: false
-        type: boolean
-        default: false
 concurrency:
   group: release
+  queue: max
   cancel-in-progress: false
 permissions:
   contents: write
   packages: write
 jobs:
   release:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && github.base_ref != 'main')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged && github.base_ref != 'main' && !startsWith(github.base_ref, 'canja-'))
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: ${{ inputs.branch || github.base_ref }}
     steps:
-      - name: Integration branch
-        id: branch
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          BRANCH: ${{ inputs.branch }}
-          GH_TOKEN: ${{ github.token }}
+      - name: Refuse anything but an integration branch
         run: |
-          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$ || "$BRANCH" == refs/* || "$BRANCH" == canja-* || "$BRANCH" == renovate/* || "$BRANCH" == main ]]; then
-            echo "::error::$BRANCH is not an integration branch: give one named <a>/<b>, not a task or Renovate branch, main or a ref"
+          if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == canja-* || $BRANCH == renovate/* ]]; then
+            echo "not an integration branch: $BRANCH" >&2
             exit 1
           fi
-          heads=$(git ls-remote --exit-code --heads "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "refs/heads/$BRANCH") || {
-            echo "::error::$BRANCH is not a branch of $GITHUB_REPOSITORY"
-            exit 1
-          }
-          sha=$(awk -v ref="refs/heads/$BRANCH" '$2 == ref { print $1 }' <<< "$heads")
-          if [ -z "$sha" ]; then
-            echo "::error::$BRANCH is not a branch of $GITHUB_REPOSITORY"
-            exit 1
-          fi
-          tags=$(git ls-remote --tags "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" 'refs/tags/v*')
-          tag=$(awk -v sha="$sha" '$1 == sha { sub("^refs/tags/", "", $2); sub("\\^\\{\\}$", "", $2); print $2; exit }' <<< "$tags")
-          if [ -n "$tag" ]; then
-            echo "::error::$BRANCH's head $sha is already released as $tag"
-            exit 1
-          fi
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha || steps.branch.outputs.sha }}
-          fetch-depth: 0
-      - name: Commit
-        run: echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          ref: ${{ github.event.pull_request.merge_commit_sha || format('refs/heads/{0}', inputs.branch) }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -67,45 +46,38 @@ jobs:
       - run: pnpm install --frozen-lockfile
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+      - run: pnpm build
       - id: next
-        uses: ./.github/actions/version
-      - name: Major confirmed
-        if: github.event_name == 'workflow_dispatch' && steps.next.outputs.bump == 'major' && !inputs.major
+        name: Next version, unless there is nothing to release
         env:
-          VERSION: ${{ steps.next.outputs.version }}
-          REASON: ${{ steps.next.outputs.reason }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          echo "::error::The rebuild is major (v$VERSION: $REASON): run it again with major set to confirm"
-          exit 1
+          sha=$(git rev-parse HEAD)
+          head=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          tag=$(git ls-remote origin 'refs/tags/v0.0.*' | awk -v sha="$sha" '$1 == sha { sub("refs/tags/", "", $2); print $2 }')
+          if [[ $sha != "$head" ]]; then
+            echo "::notice::Nothing published: ${sha:0:7} is no longer the head of $BRANCH"
+          elif [[ -n $tag ]]; then
+            echo "::notice::Nothing published: ${sha:0:7} is already released as $tag"
+          else
+            version=$(scripts/version.sh)
+            echo "version=$version" >>"$GITHUB_OUTPUT"
+          fi
       - name: Publish
+        if: steps.next.outputs.version != ''
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.next.outputs.version }}
         run: |
-          if [ -n "$(npm view "@cantilevr/lume-cli@$VERSION" version 2>/dev/null)" ]; then
-            echo "@cantilevr/lume-cli@$VERSION is already published"
-            exit 0
-          fi
           npm pkg set version="$VERSION"
-          pnpm build
           pnpm exec oclif manifest
           pnpm publish --no-git-checks
-      - name: Release
+      - name: Tag
+        if: steps.next.outputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.next.outputs.version }}
-          BUMP: ${{ steps.next.outputs.bump }}
-          REASON: ${{ steps.next.outputs.reason }}
-          PR: ${{ github.event.pull_request.number }}
-          TITLE: ${{ github.event.pull_request.title }}
-          BRANCH: ${{ inputs.branch }}
         run: |
-          if [ -n "$PR" ]; then
-            notes="#$PR $TITLE ($BUMP: $REASON)"
-          else
-            notes="Rebuild of $BRANCH at ${SHA:0:7} ($BUMP)"
-          fi
-          gh release create "v$VERSION" oclif.manifest.json package.json \
-            --target "$SHA" \
-            --title "v$VERSION" \
-            --notes "$notes"
+          sha=$(git rev-parse HEAD)
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$sha" --silent
+          echo "::notice::Published $VERSION from ${sha:0:7}"

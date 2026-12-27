@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-admin-client";
+import { LumeApiError } from "@cantilevr/canja-api-admin-client";
 import { Command, Errors, ux } from "@oclif/core";
 import { type AdminClient, adminClient } from "#/api/client.js";
 import { type ApiConfig, readApiConfig } from "#/api/config.js";

@@ -4,7 +4,7 @@ import {
   listAccounts,
   turnProductOff,
   turnProductOn,
-} from "@cantilevr/lume-api-admin-client";
+} from "@cantilevr/canja-api-admin-client";
 import type { ApiConfig } from "#/api/config.js";
 
 export type AdminClient = {

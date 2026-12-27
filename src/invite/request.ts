@@ -4,7 +4,7 @@ import {
   type InviteRequest,
   type Language,
   schemas,
-} from "@cantilevr/lume-api-admin-client";
+} from "@cantilevr/canja-api-admin-client";
 import { fieldSentenceOf } from "#/output/errors.js";
 import { Failure } from "#/output/failure.js";
 

@@ -1,4 +1,4 @@
-import type { LumeApiError } from "@cantilevr/lume-api-admin-client";
+import type { LumeApiError } from "@cantilevr/canja-api-admin-client";
 import { type ExitCode, Failure } from "#/output/failure.js";
 
 type Params = Record<string, unknown>;
@@ -7,13 +7,14 @@ type Sentence = (params: Params, address: string) => string;
 const couldNotAccept =
   "The tool sent a request the API couldn't accept. Run it again; if it keeps happening, report it with the trace.";
 const doesNotMatch =
-  "This lume-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/lume-cli`.";
+  "This canja-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/canja-cli`.";
 
 const sentences: Record<string, Sentence> = {
   "client.api.unreachable": (_, address) =>
     `Couldn't reach the API at ${address}. Check your connection and try again.`,
   "client.api.unexpected": () =>
     "The API gave an answer this tool can't read. Try again; if it keeps happening, report it.",
+  "request.too_many": () => "Too many requests. Wait a minute, then run it again.",
   "server.error": () => "The API failed. Look the trace up in Grafana.",
   "server.unavailable": () => "The API is starting or stopping. Try again in a minute.",
   "auth.required": () => "The API refused the key. Check LUME_API_KEY.",
@@ -105,7 +106,7 @@ function upgradeSentence(code: string): string {
 }
 
 function unknown(code: string): string {
-  return `\`${code}\`, which this lume-cli doesn't know. Upgrade it: \`npm i -g @cantilevr/lume-cli\`.`;
+  return `\`${code}\`, which this canja-cli doesn't know. Upgrade it: \`npm i -g @cantilevr/canja-cli\`.`;
 }
 
 function flagOf(field: string): string {

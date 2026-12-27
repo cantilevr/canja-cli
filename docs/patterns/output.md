@@ -21,7 +21,7 @@ What a command prints when it works, when it doesn't, and the exit code that say
   characters`. A field no flag sends, which only a newer API can name, keeps the API's name.
 - Every code the admin client lists has a sentence, which a test checks (see `testing.md`). Only an
   API newer than the tool can answer a code the map lacks; that one is printed as "The API refused it
-  with `<code>`, which this lume-cli doesn't know. Upgrade it: `npm i -g @cantilevr/lume-cli`."; a
+  with `<code>`, which this canja-cli doesn't know. Upgrade it: `npm i -g @cantilevr/canja-cli`."; a
   field's, as `<flag>: the API refused it with ...`.
 - An error from the API ends with `Trace: <Lume-Trace-Id>`, to find it in Grafana.
 - With `--json`, the API's refusal goes to stderr as the client gives it: `{"status", "code",
@@ -57,7 +57,8 @@ Trace: 4bf92f3577b34da6a3ce929d0e0e4736
 | `auth.required` | 1 | The API refused the key. Check LUME_API_KEY. |
 | `request.invalid` | 1 | Each field's sentence, one per line |
 | `request.malformed`, `request.field.malformed`, `request.field.unknown`, `request.idempotency_key.missing`, `request.idempotency_key.invalid`, `command.occurred_at.invalid`, `command.id_reused` | 1 | The tool sent a request the API couldn't accept. Run it again; if it keeps happening, report it with the trace. |
-| `request.route_unknown`, `request.method_not_allowed`, `request.unsupported_type` | 1 | This lume-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/lume-cli`. |
+| `request.route_unknown`, `request.method_not_allowed`, `request.unsupported_type` | 1 | This canja-cli doesn't match the API. Upgrade it: `npm i -g @cantilevr/canja-cli`. |
+| `request.too_many` | 1 | Too many requests. Wait a minute, then run it again. |
 | `access.denied` | 1 | The admin key can't do that. Check LUME_API_KEY. |
 | `product.off` | 1 | That account doesn't have the product on. Turn it on with `lume products on`. |
 | `conflict.stale` | 1 | It changed while this ran. Run it again. |
