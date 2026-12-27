@@ -1,7 +1,7 @@
 # Conventions
 
-The tools, the rules lint enforces, CI and Renovate. What every lume repo follows is in
-`lume-backlog`'s Engineering conventions.
+The tools, the rules lint enforces, CI and Renovate. What every Canja repo follows is in
+`canja-backlog`'s Engineering conventions.
 
 | Piece | Choice |
 |---|---|
@@ -35,7 +35,7 @@ The tools, the rules lint enforces, CI and Renovate. What every lume repo follow
 - A command never calls `process.exit`, `console.*` or `fetch`, nor sets `process.exitCode`.
 - Every command has a `description` and at least one example.
 
-The first and the last are lume's own rules, in `eslint/lume-plugin.ts`; the first also checks that
+The first and the last are Canja's own rules, in `eslint/lume-plugin.ts`; the first also checks that
 `LumeCommand` is imported from `#/lume-command.js`. The second is ESLint's `no-console`,
 `no-restricted-properties` and `no-restricted-globals`, on `src/commands/` only.
 
@@ -48,7 +48,7 @@ The first and the last are lume's own rules, in `eslint/lume-plugin.ts`; the fir
 | `version` | Pull requests into an integration branch | Comments the version that merging releases |
 | `release` | A pull request merged into an integration branch, or run by hand on one | Publishes `@cantilevr/lume-cli` at that version to GitHub Packages, and creates its GitHub release with `oclif.manifest.json` and `package.json` attached. Nothing reaching `main` releases |
 | `renovate config` | Pull requests that change `renovate.json` | `renovate-config-validator --strict` |
-| `report task status` | Pull requests opened, ready for review and closed | Moves the task (see `lume-backlog`'s Development lifecycle) |
+| `report task status` | Pull requests opened, ready for review and closed | Moves the task (see `canja-backlog`'s Development lifecycle) |
 
 A rebased integration branch's latest release was built from its code before the rebase, so its
 head is released again by hand, as a merge would release it:
@@ -56,7 +56,7 @@ head is released again by hand, as a merge would release it:
 merge would (see The next version). A major needs confirming: without `-f major=true` the run fails
 before publishing anything, naming the version and why. Its release notes read
 `Rebuild of <branch> at <short sha> (<bump>)`. The branch must be an integration branch that exists, named
-`<a>/<b>` (not `main`, a task branch `lume-<n>/...`, a Renovate branch `renovate/...`, a tag, a SHA or a
+`<a>/<b>` (not `main`, a task branch `canja-<n>/...`, a Renovate branch `renovate/...`, a tag, a SHA or a
 `refs/` name) whose head carries no `v*` tag yet; the run checks it, and releases the commit at its head,
 before building anything. A failed run is recovered with "Re-run failed jobs", not by dispatching again:
 tagging is the release's last step, so a run that failed has not tagged, and the publish skips a version
@@ -64,7 +64,7 @@ already published.
 
 Every pull request merges only when `check`, `commitlint` and `version` pass. The workflows read
 `@cantilevr` packages, such as the admin client, from GitHub Packages with `PACKAGES_READ_TOKEN`, a
-classic token with `read:packages`, as lume-console does.
+classic token with `read:packages`, as canja-console does.
 
 ### The next version
 

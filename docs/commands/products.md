@@ -4,7 +4,7 @@ Turns products on or off for an account. Turning on a product that's already on,
 already off, changes nothing and still succeeds. Turning a product on brings back the data it had
 when it was last turned off.
 
-| Command | Calls, once per product | In `lume-api` |
+| Command | Calls, once per product | In `canja-api` |
 |---|---|---|
 | `lume products on` | `PUT /admin/accounts/{accountId}/products/{product}`, through `turnProductOn` | `turn-product-on.md` |
 | `lume products off` | `DELETE /admin/accounts/{accountId}/products/{product}`, through `turnProductOff` | `turn-product-off.md` |
@@ -32,7 +32,7 @@ Run with none of its flags, at a terminal and without `--json`, it asks for both
 Then it turns them on or off, and prints, as with flags. It sends nothing, says so on stderr and exits
 0 when there's no account (`No account yet. Invite one with \`lume invite\`.`) or nothing to offer:
 `<name> has every product on.` for `on`, `<name> has no product on.` for `off`. Only products this
-lume-cli knows are offered, so `off` says the same for an account whose products are all newer than it.
+canja-cli knows are offered, so `off` says the same for an account whose products are all newer than it.
 
 ## What it prints
 

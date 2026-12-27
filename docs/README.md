@@ -1,7 +1,7 @@
-# lume-cli docs
+# canja-cli docs
 
-What concerns only the tool. What concerns more than one repo is in `lume-backlog`; what each command
-is for, and in which order they come, is in its lume-cli document.
+What concerns only the tool. What concerns more than one repo is in `canja-backlog`; what each command
+is for, and in which order they come, is in its canja-cli document.
 
 | Doc | Holds |
 |---|---|

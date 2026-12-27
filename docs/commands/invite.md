@@ -4,7 +4,7 @@ Invites a customer's owner: creates the account and the person if they're new, t
 given, and emails the owner a link that signs them in. Inviting again creates nothing new, turns on
 any products given, and sends a new link that cancels the previous one, so a resend is another invite.
 
-`POST /admin/invites`, through the admin client's `inviteOwner` (see `lume-api`'s `invite-owner.md`).
+`POST /admin/invites`, through the admin client's `inviteOwner` (see `canja-api`'s `invite-owner.md`).
 
 ## Flags
 

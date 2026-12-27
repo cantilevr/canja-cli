@@ -31,7 +31,7 @@ jobs:
           BRANCH: ${{ inputs.branch }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$ || "$BRANCH" == refs/* || "$BRANCH" == lume-* || "$BRANCH" == renovate/* || "$BRANCH" == main ]]; then
+          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$ || "$BRANCH" == refs/* || "$BRANCH" == canja-* || "$BRANCH" == renovate/* || "$BRANCH" == main ]]; then
             echo "::error::$BRANCH is not an integration branch: give one named <a>/<b>, not a task or Renovate branch, main or a ref"
             exit 1
           fi
