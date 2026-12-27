@@ -1,8 +1,8 @@
 import { captureOutput } from "@oclif/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LumeCommand } from "#/lume-command.js";
+import { CanjaCommand } from "#/canja-command.js";
 
-class Probe extends LumeCommand {
+class Probe extends CanjaCommand {
   static description = "A command for the tests";
   static examples = ["<%= config.bin %> probe"];
 
@@ -15,19 +15,19 @@ class Probe extends LumeCommand {
 
 const root = import.meta.dirname;
 
-describe("LumeCommand", () => {
+describe("CanjaCommand", () => {
   beforeEach(() => {
-    vi.stubEnv("LUME_API_KEY", "admin-key");
-    vi.stubEnv("LUME_API_URL", "");
+    vi.stubEnv("CANJA_API_KEY", "admin-key");
+    vi.stubEnv("CANJA_API_URL", "");
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
   });
 
-  describe("without LUME_API_KEY", () => {
+  describe("without CANJA_API_KEY", () => {
     beforeEach(() => {
-      vi.stubEnv("LUME_API_KEY", "");
+      vi.stubEnv("CANJA_API_KEY", "");
     });
 
     it("exits 2 with the sentence, before the command runs", async () => {
@@ -35,20 +35,20 @@ describe("LumeCommand", () => {
       const { stdout, stderr, error } = await captureOutput(() => Probe.run([], root));
 
       // then
-      expect(stderr).toBe("Set LUME_API_KEY to the admin key.\n");
+      expect(stderr).toBe("Set CANJA_API_KEY to the admin key.\n");
       expect(stdout).toBe("");
       expect(error?.oclif?.exit).toBe(2);
     });
 
     it("counts a key of only spaces as missing", async () => {
       // given
-      vi.stubEnv("LUME_API_KEY", "   ");
+      vi.stubEnv("CANJA_API_KEY", "   ");
 
       // when
       const { stderr, error } = await captureOutput(() => Probe.run([], root));
 
       // then
-      expect(stderr).toBe("Set LUME_API_KEY to the admin key.\n");
+      expect(stderr).toBe("Set CANJA_API_KEY to the admin key.\n");
       expect(error?.oclif?.exit).toBe(2);
     });
 
@@ -59,7 +59,7 @@ describe("LumeCommand", () => {
       // then
       expect(JSON.parse(stderr)).toEqual({
         code: "cli.api_key.missing",
-        title: "Set LUME_API_KEY to the admin key.",
+        title: "Set CANJA_API_KEY to the admin key.",
       });
       expect(stdout).toBe("");
       expect(error?.oclif?.exit).toBe(2);
@@ -67,7 +67,7 @@ describe("LumeCommand", () => {
   });
 
   describe("the API's address", () => {
-    it("is production, said nothing about, without LUME_API_URL", async () => {
+    it("is production, said nothing about, without CANJA_API_URL", async () => {
       // when
       const { stdout, stderr, error } = await captureOutput(() => Probe.run([], root));
 
@@ -77,9 +77,9 @@ describe("LumeCommand", () => {
       expect(stderr).toBe("");
     });
 
-    it("is production, said nothing about, when LUME_API_URL is only spaces", async () => {
+    it("is production, said nothing about, when CANJA_API_URL is only spaces", async () => {
       // given
-      vi.stubEnv("LUME_API_URL", "  ");
+      vi.stubEnv("CANJA_API_URL", "  ");
 
       // when
       const { stderr, result } = await captureOutput(() => Probe.run([], root));
@@ -91,7 +91,7 @@ describe("LumeCommand", () => {
 
     it("is still production with a trailing slash", async () => {
       // given
-      vi.stubEnv("LUME_API_URL", "https://api.lumeserve.com/");
+      vi.stubEnv("CANJA_API_URL", "https://api.lumeserve.com/");
 
       // when
       const { stderr, result } = await captureOutput(() => Probe.run([], root));
@@ -101,9 +101,9 @@ describe("LumeCommand", () => {
       expect(result).toEqual({ address: "https://api.lumeserve.com" });
     });
 
-    it("is LUME_API_URL when set, and the command says which it uses on stderr", async () => {
+    it("is CANJA_API_URL when set, and the command says which it uses on stderr", async () => {
       // given
-      vi.stubEnv("LUME_API_URL", "http://localhost:8080");
+      vi.stubEnv("CANJA_API_URL", "http://localhost:8080");
 
       // when
       const { stdout, stderr, result } = await captureOutput(() => Probe.run(["--json"], root));

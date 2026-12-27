@@ -2,9 +2,9 @@ import { accountsListFlags } from "#/accounts/flags.js";
 import { type AccountsPage, everyAccount, pageOf } from "#/accounts/page.js";
 import { type PageFlags, pageFrom } from "#/accounts/request.js";
 import { accountsTable } from "#/accounts/table.js";
-import { LumeCommand } from "#/lume-command.js";
+import { CanjaCommand } from "#/canja-command.js";
 
-export default class AccountsList extends LumeCommand {
+export default class AccountsList extends CanjaCommand {
   static description = "List every account, with its owners and products";
 
   static examples = [

@@ -4,7 +4,7 @@ import importPlugin from "eslint-plugin-import-x";
 import promise from "eslint-plugin-promise";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
-import { lumePlugin } from "./eslint/lume-plugin.ts";
+import { canjaPlugin } from "./eslint/canja-plugin.ts";
 
 export default tseslint.config(
   { ignores: ["dist", "oclif.manifest.json"] },
@@ -48,11 +48,11 @@ export default tseslint.config(
   },
   {
     files: ["src/commands/**/*.ts"],
-    plugins: { lume: lumePlugin },
+    plugins: { canja: canjaPlugin },
     rules: {
       "import/no-default-export": "off",
-      "lume/extends-lume-command": "error",
-      "lume/command-has-help": "error",
+      "canja/extends-canja-command": "error",
+      "canja/command-has-help": "error",
       "no-console": "error",
       "no-restricted-globals": [
         "error",
@@ -60,11 +60,11 @@ export default tseslint.config(
       ],
       "no-restricted-properties": [
         "error",
-        { object: "process", property: "exit", message: "Only LumeCommand sets the exit code." },
+        { object: "process", property: "exit", message: "Only CanjaCommand sets the exit code." },
         {
           object: "process",
           property: "exitCode",
-          message: "Only LumeCommand sets the exit code.",
+          message: "Only CanjaCommand sets the exit code.",
         },
         {
           object: "globalThis",

@@ -1,4 +1,4 @@
-import type { LumeApiError } from "@cantilevr/canja-api-admin-client";
+import type { CanjaApiError } from "@cantilevr/canja-api-admin-client";
 import { type ExitCode, Failure } from "#/output/failure.js";
 
 type Params = Record<string, unknown>;
@@ -17,7 +17,7 @@ const sentences: Record<string, Sentence> = {
   "request.too_many": () => "Too many requests. Wait a minute, then run it again.",
   "server.error": () => "The API failed. Look the trace up in Grafana.",
   "server.unavailable": () => "The API is starting or stopping. Try again in a minute.",
-  "auth.required": () => "The API refused the key. Check LUME_API_KEY.",
+  "auth.required": () => "The API refused the key. Check CANJA_API_KEY.",
   "request.malformed": () => couldNotAccept,
   "request.field.malformed": () => couldNotAccept,
   "request.field.unknown": () => couldNotAccept,
@@ -28,15 +28,15 @@ const sentences: Record<string, Sentence> = {
   "request.route_unknown": () => doesNotMatch,
   "request.method_not_allowed": () => doesNotMatch,
   "request.unsupported_type": () => doesNotMatch,
-  "access.denied": () => "The admin key can't do that. Check LUME_API_KEY.",
+  "access.denied": () => "The admin key can't do that. Check CANJA_API_KEY.",
   "product.off": () =>
-    "That account doesn't have the product on. Turn it on with `lume products on`.",
+    "That account doesn't have the product on. Turn it on with `canja products on`.",
   "conflict.stale": () => "It changed while this ran. Run it again.",
   "command.in_progress": () =>
     "The same command is still running. Wait a minute, then run it again.",
   "command.already_done": () =>
-    "It was done, but its answer was lost. Check with `lume accounts list`.",
-  "account.account.not_found": () => "No account has that id. Check it with `lume accounts list`.",
+    "It was done, but its answer was lost. Check with `canja accounts list`.",
+  "account.account.not_found": () => "No account has that id. Check it with `canja accounts list`.",
   "account.invite.in_progress": () =>
     "Another invite for this email is running. Run this one again.",
 };
@@ -46,7 +46,7 @@ const fieldSentences: Record<string, Sentence> = {
   "email.too_long": () => "over 254 characters",
   "email.invalid": () => "not a valid address",
   "identity.person.name.too_long": () => "over 80 characters",
-  "identity.person.name.required": () => "required, since this person is new to lume",
+  "identity.person.name.required": () => "required, since this person is new to Canja",
   "language.invalid": () => "must be pt or en",
   "account.name.too_long": () => "over 80 characters",
   "account.name.required": () => "required, since this email owns no account yet",
@@ -73,7 +73,7 @@ export const sentenceCodes = [
   "request.invalid",
 ];
 
-export function failureOf(error: LumeApiError, address: string): Failure {
+export function failureOf(error: CanjaApiError, address: string): Failure {
   const problem = {
     status: error.status,
     code: error.code,
@@ -94,7 +94,7 @@ export function fieldSentence(code: string, params: Params = {}): string {
   return fieldSentences[code]?.(params, "") ?? `the API refused it with ${unknown(code)}`;
 }
 
-function sentenceOf(error: LumeApiError, address: string): string {
+function sentenceOf(error: CanjaApiError, address: string): string {
   if (error.code === "request.invalid") {
     return error.fields.map((it) => fieldSentenceOf(it.field, it.code, it.params)).join("\n");
   }
@@ -114,7 +114,7 @@ function flagOf(field: string): string {
   return flags[path] ?? field;
 }
 
-function exitCodeOf(error: LumeApiError): ExitCode {
+function exitCodeOf(error: CanjaApiError): ExitCode {
   if (error.status === null || error.status >= 500 || error.code.startsWith("client.")) {
     return 3;
   }

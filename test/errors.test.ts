@@ -1,16 +1,16 @@
-import { clientCodes, LumeApiError, refusalCodes } from "@cantilevr/canja-api-admin-client";
+import { CanjaApiError, clientCodes, refusalCodes } from "@cantilevr/canja-api-admin-client";
 import { describe, expect, it } from "vitest";
 import { failureOf, sentenceCodes } from "#/output/errors.js";
 
 const address = "https://api.lumeserve.com";
 
 function refusal(status: number | null, code: string, params: Record<string, unknown> = {}) {
-  return failureOf(new LumeApiError({ status, code, params, traceId: null }), address);
+  return failureOf(new CanjaApiError({ status, code, params, traceId: null }), address);
 }
 
 function fieldRefusal(field: string, code: string, params: Record<string, unknown> = {}) {
   return failureOf(
-    new LumeApiError({
+    new CanjaApiError({
       status: 422,
       code: "request.invalid",
       fields: [{ field, code, params }],
@@ -50,7 +50,7 @@ describe("the sentences", () => {
     [429, "request.too_many", "Too many requests. Wait a minute, then run it again.", 1],
     [500, "server.error", "The API failed. Look the trace up in Grafana.", 3],
     [503, "server.unavailable", "The API is starting or stopping. Try again in a minute.", 3],
-    [401, "auth.required", "The API refused the key. Check LUME_API_KEY.", 1],
+    [401, "auth.required", "The API refused the key. Check CANJA_API_KEY.", 1],
     [400, "request.malformed", couldNotAccept, 1],
     [400, "request.field.malformed", couldNotAccept, 1],
     [400, "request.field.unknown", couldNotAccept, 1],
@@ -61,11 +61,11 @@ describe("the sentences", () => {
     [404, "request.route_unknown", doesNotMatch, 1],
     [405, "request.method_not_allowed", doesNotMatch, 1],
     [415, "request.unsupported_type", doesNotMatch, 1],
-    [403, "access.denied", "The admin key can't do that. Check LUME_API_KEY.", 1],
+    [403, "access.denied", "The admin key can't do that. Check CANJA_API_KEY.", 1],
     [
       403,
       "product.off",
-      "That account doesn't have the product on. Turn it on with `lume products on`.",
+      "That account doesn't have the product on. Turn it on with `canja products on`.",
       1,
     ],
     [409, "conflict.stale", "It changed while this ran. Run it again.", 1],
@@ -78,13 +78,13 @@ describe("the sentences", () => {
     [
       409,
       "command.already_done",
-      "It was done, but its answer was lost. Check with `lume accounts list`.",
+      "It was done, but its answer was lost. Check with `canja accounts list`.",
       1,
     ],
     [
       404,
       "account.account.not_found",
-      "No account has that id. Check it with `lume accounts list`.",
+      "No account has that id. Check it with `canja accounts list`.",
       1,
     ],
     [
@@ -117,7 +117,7 @@ describe("the sentences", () => {
       "person.name",
       "identity.person.name.required",
       {},
-      "--owner-name: required, since this person is new to lume",
+      "--owner-name: required, since this person is new to Canja",
     ],
     ["person.language", "language.invalid", {}, "--language: must be pt or en"],
     ["account.name", "account.name.too_long", {}, "--account-name: over 80 characters"],

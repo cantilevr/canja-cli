@@ -110,7 +110,7 @@ export function refuse(
         status,
         headers: {
           "Content-Type": "application/problem+json",
-          "Lume-Trace-Id": "4bf92f3577b34da6a3ce929d0e0e4736",
+          "Canja-Trace-Id": "4bf92f3577b34da6a3ce929d0e0e4736",
         },
       },
     );

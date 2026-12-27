@@ -1,4 +1,4 @@
-# lume invite
+# canja invite
 
 Invites a customer's owner: creates the account and the person if they're new, turns on the products
 given, and emails the owner a link that signs them in. Inviting again creates nothing new, turns on
@@ -24,7 +24,7 @@ order:
 | Flag | Asked as |
 |---|---|
 | `--email` | "Email". Required, and checked as an address before anything is sent |
-| `--owner-name` | "Owner's name (blank if they're already in lume)" |
+| `--owner-name` | "Owner's name (blank if they're already in Canja)" |
 | `--language` | A choice of `pt` and `en`, with `pt` selected, that stops at its ends |
 | `--account-name` | "Account name (blank if this email already owns an account)" |
 | `--products` | A multi-select of the products the admin client knows (`AccountProduct`), with none selected, that stops at its ends |
@@ -35,7 +35,7 @@ refuses it with the sentence below, as with flags.
 ## What it prints
 
 ```
-$ lume invite --email ana@casa.pt --owner-name "Ana Ferreira" --account-name "Casa Ferreira" --products cellar,menu
+$ canja invite --email ana@casa.pt --owner-name "Ana Ferreira" --account-name "Casa Ferreira" --products cellar,menu
 Invited ana@casa.pt. Account 0193b0c4-7d1e-7c3a-9f2e-5a8d1e2f3a4b (new). Products on: cellar, menu. The sign-in link was emailed.
 ```
 
@@ -71,17 +71,17 @@ another invite is running:
 
 | Code | Flag | Sentence |
 |---|---|---|
-| `identity.person.name.required` | `--owner-name` | required, since this person is new to lume |
+| `identity.person.name.required` | `--owner-name` | required, since this person is new to Canja |
 | `account.name.required` | `--account-name` | required, since this email owns no account yet |
 | `account.invite.in_progress` | | Another invite for this email is running. Run this one again. |
 
 ## Examples
 
 ```
-lume invite
-lume invite --email ana@casa.pt --owner-name "Ana Ferreira" --account-name "Casa Ferreira" --products cellar
-lume invite --email ana@casa.pt
-lume invite --email ana@casa.pt --products menu
+canja invite
+canja invite --email ana@casa.pt --owner-name "Ana Ferreira" --account-name "Casa Ferreira" --products cellar
+canja invite --email ana@casa.pt
+canja invite --email ana@casa.pt --products menu
 ```
 
 The first asks for each flag; the third resends the link; the fourth also turns on Menu.

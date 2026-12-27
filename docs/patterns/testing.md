@@ -18,12 +18,12 @@ request merges.
 - Retries and keys aren't tested here: they're the client's, tested in `canja-api`.
 - Nothing runs against a real API in CI. The client's generated types catch a change of shape, and
   review in `canja-api` keeps the contract to additions. Running against a local API, with
-  `LUME_API_URL`, is for development.
+  `CANJA_API_URL`, is for development.
 - Tests sit in `describe` blocks, named after what they test, and use `it`, never `test`.
 - `describe` and `it` read as a sentence, and the body has `// given`, `// when` and `// then`.
 
 ```ts
-describe("lume products on", () => {
+describe("canja products on", () => {
   it("exits 1 with the sentence for an account that does not exist", async () => {
     // given
     api.use(

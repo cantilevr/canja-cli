@@ -9,11 +9,11 @@ export type ApiConfig = {
 export const productionUrl = "https://api.lumeserve.com";
 
 export function readApiConfig(env: NodeJS.ProcessEnv): ApiConfig {
-  const key = env.LUME_API_KEY?.trim();
+  const key = env.CANJA_API_KEY?.trim();
   if (!key) {
-    throw new Failure("cli.api_key.missing", 2, "Set LUME_API_KEY to the admin key.");
+    throw new Failure("cli.api_key.missing", 2, "Set CANJA_API_KEY to the admin key.");
   }
-  const url = withoutTrailingSlash(env.LUME_API_URL?.trim() || productionUrl);
+  const url = withoutTrailingSlash(env.CANJA_API_URL?.trim() || productionUrl);
   return { key, url, isProduction: url === productionUrl };
 }
 

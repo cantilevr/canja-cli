@@ -14,7 +14,7 @@ const onStderr = { output: process.stderr };
 export async function askForProducts(api: AdminClient, turning: Turning): Promise<Asked> {
   const { items: accounts } = await everyAccount(api);
   if (accounts.length === 0) {
-    return { kind: "nothing", sentence: "No account yet. Invite one with `lume invite`." };
+    return { kind: "nothing", sentence: "No account yet. Invite one with `canja invite`." };
   }
   const account = await askForAccount(accounts);
   const offered = productsToTurn(account, turning);

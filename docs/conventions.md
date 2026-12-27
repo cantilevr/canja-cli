@@ -23,7 +23,7 @@ The tools, the rules lint enforces, CI and Renovate. What every Canja repo follo
 | A choice between several cases is a `switch` over a union, checked to be exhaustive (`default: return state satisfies never`); early returns are fine | `switch-exhaustiveness-check` |
 | No deprecated APIs: a dependency bump that deprecates one we use fails lint, so the migration comes with the upgrade | `@typescript-eslint/no-deprecated` |
 | `async` and `await`, never `.then` chains | `promise/prefer-await-to-then` |
-| A failure is never caught only to hide it; only `LumeCommand` turns errors into what's printed | `no-empty`, and review |
+| A failure is never caught only to hide it; only `CanjaCommand` turns errors into what's printed | `no-empty`, and review |
 | Booleans read as questions (`isSaving`, `canEdit`) | Review |
 | Tests sit in `describe` blocks and use `it`, never `test` | `vitest/require-top-level-describe`, `vitest/consistent-test-it` |
 | Comments only for what the code doesn't already say (see the Engineering conventions): in practice, almost none | Review |
@@ -31,19 +31,19 @@ The tools, the rules lint enforces, CI and Renovate. What every Canja repo follo
 
 ## Rules lint enforces
 
-- Every command extends `LumeCommand`.
+- Every command extends `CanjaCommand`.
 - A command never calls `process.exit`, `console.*` or `fetch`, nor sets `process.exitCode`.
 - Every command has a `description` and at least one example.
 
-The first and the last are Canja's own rules, in `eslint/lume-plugin.ts`; the first also checks that
-`LumeCommand` is imported from `#/lume-command.js`. The second is ESLint's `no-console`,
+The first and the last are Canja's own rules, in `eslint/canja-plugin.ts`; the first also checks that
+`CanjaCommand` is imported from `#/canja-command.js`. The second is ESLint's `no-console`,
 `no-restricted-properties` and `no-restricted-globals`, on `src/commands/` only.
 
 ## CI
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `check` | Every pull request, and pushes to `main` | Build, the format check, lint, the type check and the tests; then packs the tool, installs the tarball globally and runs `lume --help`. `.githooks/pre-commit` runs `pnpm check`, the same format check, lint, type check and tests, before every commit |
+| `check` | Every pull request, and pushes to `main` | Build, the format check, lint, the type check and the tests; then packs the tool, installs the tarball globally and runs `canja --help`. `.githooks/pre-commit` runs `pnpm check`, the same format check, lint, type check and tests, before every commit |
 | `commitlint` | Every pull request | Checks its commits and its title, with `commitlint.config.mjs`; `.githooks/commit-msg` runs the same locally |
 | `release` | A pull request merged into an integration branch, or run by hand on one | Publishes `@cantilevr/canja-cli` to GitHub Packages at the next version, with `oclif.manifest.json`, then tags the commit `v<version>`. Nothing reaching `main` releases |
 | `renovate config` | Pull requests that change `renovate.json` | `renovate-config-validator --strict` |
