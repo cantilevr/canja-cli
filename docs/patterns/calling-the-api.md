@@ -1,7 +1,7 @@
 # Calling the API
 
 The tool calls the API only through `@cantilevr/lume-api-admin-client`, generated from the API's spec
-(see `lume-api`'s `openapi.md`, "The clients").
+(see `canja-api`'s `openapi.md`, "The clients").
 
 - `api/client.ts` makes the client from the configuration, with the key in `Lume-Api-Key`.
 - The client does the rest, with its defaults: an `Idempotency-Key` on every request that changes

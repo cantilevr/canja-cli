@@ -2,7 +2,7 @@
 
 Lists every account, sorted by name, with its owners' emails, its products and when it was opened.
 
-`GET /admin/accounts`, through the admin client's `listAccounts` (see `lume-api`'s
+`GET /admin/accounts`, through the admin client's `listAccounts` (see `canja-api`'s
 `list-accounts.md`).
 
 ## Flags
