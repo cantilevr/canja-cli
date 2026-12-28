@@ -68,13 +68,17 @@ describe("CanjaCommand", () => {
 
   describe("the API's address", () => {
     it("is production, said nothing about, without CANJA_API_URL", async () => {
+      // given
+      vi.stubEnv("CANJA_API_URL", undefined);
+
       // when
-      const { stdout, stderr, error } = await captureOutput(() => Probe.run([], root));
+      const { stdout, stderr, error, result } = await captureOutput(() => Probe.run([], root));
 
       // then
       expect(error).toBeUndefined();
       expect(stdout).toBe("ran\n");
       expect(stderr).toBe("");
+      expect(result).toEqual({ address: "https://api.canja.pt" });
     });
 
     it("is production, said nothing about, when CANJA_API_URL is only spaces", async () => {
@@ -86,19 +90,19 @@ describe("CanjaCommand", () => {
 
       // then
       expect(stderr).toBe("");
-      expect(result).toEqual({ address: "https://api.lumeserve.com" });
+      expect(result).toEqual({ address: "https://api.canja.pt" });
     });
 
     it("is still production with a trailing slash", async () => {
       // given
-      vi.stubEnv("CANJA_API_URL", "https://api.lumeserve.com/");
+      vi.stubEnv("CANJA_API_URL", "https://api.canja.pt/");
 
       // when
       const { stderr, result } = await captureOutput(() => Probe.run([], root));
 
       // then
       expect(stderr).toBe("");
-      expect(result).toEqual({ address: "https://api.lumeserve.com" });
+      expect(result).toEqual({ address: "https://api.canja.pt" });
     });
 
     it("is CANJA_API_URL when set, and the command says which it uses on stderr", async () => {

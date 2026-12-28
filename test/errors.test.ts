@@ -2,7 +2,7 @@ import { CanjaApiError, clientCodes, refusalCodes } from "@cantilevr/canja-api-a
 import { describe, expect, it } from "vitest";
 import { failureOf, sentenceCodes } from "#/output/errors.js";
 
-const address = "https://api.lumeserve.com";
+const address = "https://api.canja.pt";
 
 function refusal(status: number | null, code: string, params: Record<string, unknown> = {}) {
   return failureOf(new CanjaApiError({ status, code, params, traceId: null }), address);
