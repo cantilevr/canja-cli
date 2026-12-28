@@ -6,7 +6,7 @@ export type ApiConfig = {
   isProduction: boolean;
 };
 
-export const productionUrl = "https://api.lumeserve.com";
+export const productionUrl = "https://api.canja.pt";
 
 export function readApiConfig(env: NodeJS.ProcessEnv): ApiConfig {
   const key = env.CANJA_API_KEY?.trim();
